@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #000000, #1a1a1a);
+      overflow: hidden;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .falling-text {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .char {
+      position: absolute;
+      top: -10%;
+      color: #ffb6c1;
+      font-size: 16px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10%); opacity: 1; }
+      100% { transform: translateY(110%); opacity: 0; }
+    }
+    .birthday-message {
+      position: relative;
+      z-index: 1;
+      font-size: 2rem;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .countdown {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #ff69b4;
+    }
+    .open-letter-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #ff69b4;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: black;
+    }
+    .letter {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      color: black;
+      max-width: 400px;
+      text-align: left;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="falling-text" id="falling-text"></div>
+  <div class="birthday-message">
+    <h1>🎂 Happy Birthday, My Love! 🎂</h1>
+    <p>Even miles apart, my heart celebrates you every second.</p>
+    <div class="countdown" id="countdown"></div>
+    <button class="open-letter-btn" onclick="document.getElementById('letter').style.display='block'; this.style.display='none';">Open Your Letter 💌</button>
+    <div class="letter" id="letter">
+      <p>Dear Love,</p>
+      <p>On this beautiful day, the world was gifted someone truly magical — you. Even from afar, I feel your light brighten my life. I can’t wait for the day I celebrate this moment right beside you.</p>
+      <p>Happy Birthday, my heart. I love you endlessly. 💖</p>
+    </div>
+  </div>
+  <script>
+    const characters = "HAPPYBIRTHDAYTOYOU".split("");
+    const fallingContainer = document.getElementById("falling-text");
+    for (let i = 0; i < 150; i++) {
+      const char = document.createElement("div");
+      char.classList.add("char");
+      char.textContent = characters[Math.floor(Math.random() * characters.length)];
+      char.style.left = Math.random() * 100 + "%";
+      char.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      char.style.fontSize = (Math.random() * 10 + 16) + "px";
+      fallingContainer.appendChild(char);
+    }
+
+    // Countdown Timer
+    const countdown = document.getElementById("countdown");
+    let count = 3;
+    countdown.innerHTML = `Countdown: ${count}`;
+    const interval = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdown.innerHTML = `Countdown: ${count}`;
+      } else {
+        countdown.innerHTML = `🎉 It's time to celebrate! 🎉`;
+        clearInterval(interval);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
